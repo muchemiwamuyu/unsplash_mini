@@ -1,35 +1,70 @@
-import React from 'react'
+import React, { useState } from 'react'
 
-function HeroComponent() {
+function HeroComponent({ onSearch }) {
+  const [query, setQuery] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (onSearch && query.trim()) {
+      onSearch(query);
+    }
+  };
+
   return (
-    <div className=' p-8 flex flex-col-1 gap-5 mx-auto max-w-6xl'>
-        {/* introduction */}
-        <div className='space-y-5'>
-            <h1 className='text-4xl font-bold'>Unsplash_mini</h1>
-            <p className='text-lg text-black leading-6'>Your source for stunning visuals, <br /> crafted by creators everywhere.</p>
-            <input type="text" className='bg-[#EEEEEE] w-120 h-18 p-2 text-sm rounded' placeholder='Search photos and illustrations'/>
-        </div>
-        {/* main cards */}
-        <div className='w-1/2 flex p-2 gap-3'>
-            {/* card1 */}
-            <div className='w-1/2 relative rounded'>
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="card1" className='h-full w-full object-cover'/>
-                <div className='absolute bottom-0 left-0 p-4 text-white'>
-                    <h2 className='text-lg font-semibold'>Photo by John Doe</h2>
-                    <p className='text-sm'>Nature</p>
-                </div>
-            </div>
+    <div className='relative w-full h-[500px] flex items-center justify-center overflow-hidden'>
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1477346611705-65d1883cee1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+          alt="Hero Background" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
 
-            {/* card2 */}
-            <div className='w-1/2 relative rounded'>
-                <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="card2" className='h-full w-full object-cover'/>
-                <div className='absolute bottom-0 left-0 p-4 text-white'>
-                    <h2 className='text-lg font-semibold'>Photo by Jane Smith</h2>
-                    <p className='text-sm'>Cityscape</p>
-                </div>
-            </div>
+      {/* Content */}
+      <div className='relative z-10 w-full max-w-3xl px-6 text-white'>
+        <div className='mb-8'>
+          <h1 className='text-4xl md:text-5xl font-bold mb-4'>Unsplash_mini</h1>
+          <p className='text-lg md:text-xl font-medium mb-2'>
+            The internet’s source for visuals.
+          </p>
+          <p className='text-lg md:text-xl opacity-90'>
+            Powered by creators everywhere.
+          </p>
         </div>
-        
+
+        <form onSubmit={handleSubmit} className='w-full'>
+          <div className="relative group">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              placeholder="Search high-resolution photos"
+              className="w-full pl-12 pr-4 py-4 bg-white rounded-lg text-black text-lg focus:ring-4 focus:ring-white/20 outline-none transition-all shadow-2xl"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </form>
+
+        <div className="mt-4 text-sm font-medium">
+          <span className="opacity-80">Trending: </span>
+          <button onClick={() => onSearch('flower')} className="hover:text-gray-300 transition-colors">flower</button>,{' '}
+          <button onClick={() => onSearch('wallpapers')} className="hover:text-gray-300 transition-colors">wallpapers</button>,{' '}
+          <button onClick={() => onSearch('backgrounds')} className="hover:text-gray-300 transition-colors">backgrounds</button>,{' '}
+          <button onClick={() => onSearch('happy')} className="hover:text-gray-300 transition-colors">happy</button>,{' '}
+          <button onClick={() => onSearch('love')} className="hover:text-gray-300 transition-colors">love</button>
+        </div>
+      </div>
+
+      {/* Attribution */}
+      <div className="absolute bottom-4 left-6 z-10 text-white/60 text-xs">
+        Photo by <span className="text-white/80 hover:text-white cursor-pointer transition-colors underline">Unsplash Contributors</span>
+      </div>
     </div>
   )
 }
